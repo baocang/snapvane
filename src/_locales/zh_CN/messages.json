@@ -1,0 +1,7 @@
+{
+  "name":{"message":"Snapvane 网页截图与录屏"},
+  "description":{"message":"截取可见区域、选定区域或滚动长图，裁剪和标注图片，录制屏幕与声音。文件保存在本机浏览器中。"},
+  "visible":{"message":"截取可见区域"},
+  "area":{"message":"选取截图区域"},
+  "full":{"message":"截取整页长图"}
+}

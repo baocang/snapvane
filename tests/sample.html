@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Westlight Fieldnotes</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,"Helvetica Neue",sans-serif;background:#fffdf8;color:#122f40}
+header,header div,.menu,.trail,.intro,footer{display:flex;align-items:center;justify-content:space-between}header{position:sticky;top:0;z-index:1;padding:0 6%;height:80px;background:#fffdf8;font-size:16px}header div{font-weight:770;font-size:26px;letter-spacing:-1px;gap:10px}
+.menu{gap:34px}a{color:inherit;text-decoration:none}.read{border:1px solid #173d46;padding:10px 23px;border-radius:40px;font-weight:550}header a:hover{text-decoration:underline}
+.hero{position:relative;height:510px;overflow:hidden;background:#a5dbeb}.hero svg{width:100%;height:100%;display:block;position:absolute;inset:0}.title{position:absolute;top:13%;left:6%;max-width:55%;color:#0f3550}.title span,.tag{font-size:14px;letter-spacing:2.5px;text-transform:uppercase;font-weight:650}.title h1{font:500 clamp(60px,8vw,125px)/.95 Georgia,serif;margin:20px 0 26px;letter-spacing:-4px}.title a{border-radius:26px;padding:14px 22px;font-weight:600;display:inline-block;color:white;background:#113e54;font-size:16px}.title a:hover{background:#1d5473}
+.trail{padding:0 6%;height:145px;border-bottom:1px solid #d7dfda}.trail div{padding-left:4%;border-left:1px solid #c5d0ce;flex:1}.trail div:first-child{padding-left:0;border:none}.trail span,.trail b{display:block}.trail span{font-size:15px;color:#61767d}.trail b{font-size:24px;letter-spacing:-.6px;margin-top:8px;font-weight:600}section{scroll-margin-top:80px}
+.intro{padding:80px 6%;gap:8%}.intro>div{flex:1}h2{font:500 53px/1.05 Georgia,serif;letter-spacing:-2px;margin:22px 0}.intro p{font:19px/1.68 Georgia,serif;color:#385362;max-width:560px}.intro svg{width:100%;border-radius:50% 50% 4px 4px}.tag{color:#ac4d2b}.night{background:#092e47;color:white;min-height:520px}.night p{color:#d1e6ed}.night .tag{color:#ffc27b}.end{background:#f8f2e2;min-height:500px}footer{padding:35px 6%;font-size:17px;font-weight:600}footer a{text-decoration:underline}
+@media(max-width:800px){.menu a:not(.read){display:none}.hero{height:430px}.trail b{font-size:18px}.trail span{font-size:12px}.intro{display:block}.intro svg{max-width:400px}.title h1{letter-spacing:-2px;font-size:52px}.title{max-width:76%}.title span{font-size:11px}}
+</style>
+<header>
+  <div><svg width="38" height="35" viewBox="0 0 38 35" fill="none"><circle cx="24" cy="10" r="8" fill="#fc8353"/><path d="M2 14q10 13 18 5t16-4M2 22q10 13 18 5t16-4" stroke="#15576a" stroke-width="4" stroke-linecap="round"/></svg> Fieldnotes</div>
+  <nav class="menu"><a href="#route">The route</a><a href="#light">After sunset</a><a href="#journal">Journal</a><a class="read" href="#details">Trip notes ↓</a></nav>
+</header>
+<section class="hero" id="top">
+  <svg viewBox="0 0 1280 510" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2=".15" y2=".97"><stop stop-color="#67c9e7"/><stop offset=".53" stop-color="#cdebf0"/><stop offset=".8" stop-color="#ffdfb1"/></linearGradient>
+    <linearGradient id="sea" x2=".15" y2="1"><stop stop-color="#4fabc0"/><stop offset="1" stop-color="#0b637d"/></linearGradient>
+    <linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ffef9f"/><stop offset="1" stop-color="#ff915d"/></linearGradient>
+    <path id="gull" d="M-16-5Q-6-6 0 1Q10-10 21-6Q9-5 0 7Q-4-2-16-5" fill="#104257"/>
+    <g id="tree"><path d="M0 1V-80M0-62l-16 21m16-13 15 19m-15-6-27 27m27-16 23 21" fill="none" stroke="#123e4e" stroke-width="3"/><path d="M0-105-14-70-8-75-19-52-13-55-27-30-14-34-32-13-3-21 30-12 14-38 23-32 12-56 19-53 6-78 13-73Z" fill="#103c4b"/></g>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1280V510H0Z"/>
+  <circle cx="798" cy="215" r="121" fill="url(#sun)"/>
+  <path d="M488 110q51-8 75-15 38-30 76-11 31-7 54 7l84 8-75 7ZM847 135l73-13 32-14 52-3 26-15 73 6 66 15 111-4v26l-237 6Z" fill="#fff9e6" opacity=".72"/>
+  <use href="#gull" transform="translate(588 164) rotate(11) scale(.94)"/><use href="#gull" transform="translate(640 146) rotate(-14) scale(.58)"/><use href="#gull" transform="translate(540 186) rotate(12) scale(.52)"/>
+  <path d="M0 291 176 324 345 318 451 274 500 268 520 256 564 273 611 258 657 281 690 312 799 334 0 367Z" fill="#75b6c3"/>
+  <path d="M0 302 220 295 258 311 358 300 394 318 487 310 568 337 0 364Z" fill="#418b9c"/>
+  <path d="M0 332H1280V510H0Z" fill="url(#sea)"/>
+  <path d="M0 312 137 317 191 330 223 328 269 336 361 338 406 348 325 358H0Z" fill="#24667f"/>
+  <path d="m695 339 175 1-96 6 51 3-86 5 74 2-11 4-147-4 88-5-46-4 81-5Zm-18 42 81 2-17 4 56 2-61 6h-91l85-8Z" fill="#ffebba" opacity=".85"/>
+  <g stroke="#bcf8ef" stroke-linecap="round" opacity=".8"><path d="m250 382 130-2m91-17h64m-237 4h85m190 39h76m-113 26h82m-113 32h122m86-91h72m-200 18h76m-269 8h81m27-29h50m45-22h97m4 135h68m-240-25h62" stroke-width="3"/><path d="M86 409h199m305-54h32m-108 92h67m-78-25h92m103-17h111m-348 14h81m114-51h24m-43 56h58m-48 47h111" stroke-width="1.6"/></g>
+  <path d="m685 416 42-17 66-12 18-44 61-28 72-10 125-29 102 20 109-28v242H593l16-54Z" fill="#174c59"/>
+  <path d="m648 466 87-59 61-10-30 41 28 4 57-78 16-3-31 79 92-68 57-30 77-7 24 12-50 64 236 85v14H648Z" fill="#0d3548"/>
+  <path d="M784 380 819 339 911 314 961 279 1044 265 1106 272 1217 240 1280 251V350L1160 369 1030 326 951 344 930 333 879 347Z" fill="#5b805a"/>
+  <path d="m820 338 107-38 49-29 55-11 73 17 104-18 72 8-90 22-67-2-51 21-67-12-57 24Z" fill="#c5b358"/>
+  <g transform="translate(1015 266)">
+    <path d="M-34 7-21-121H23L39 7Z" fill="#fff9de"/>
+    <path d="M5-120 23-121 39 7H12Z" fill="#bdd0ca"/>
+    <path d="m-27-81 56-4 5 33-64 4Z" fill="#ef6243"/><path d="M7-83 28-85 34-52 9-50Z" fill="#ae3f2b"/>
+    <path d="M-22 7V-19a8 8 0 0 1 16 0V7M-8-112h7v15h-7Z" fill="#133648"/>
+    <rect x="-32" y="-128" width="64" height="8" rx="2" fill="#0e3546"/>
+    <rect x="-17" y="-160" width="34" height="32" fill="#144459"/>
+    <path fill="#ffdb72" d="M-14-155H-3V-133H-14ZM1-155H12V-133H1Z"/>
+    <path d="M-27-160 0-180 26-160Z" fill="#dc4f2d"/><path d="M0-189v13M-30-141h60v13h-60Zm6 0v13m48-13v13" fill="none" stroke="#153a46" stroke-width="3"/>
+  </g>
+  <path d="M1059 277v-29l38-27 40 23v32Z" fill="#fff1d2"/><path d="m1051 248 46-30 51 28-10 4-41-22-39 24Z" fill="#d74e37"/><path d="M1090 277v-20h14v20m12-28h10v10h-10m-48 0v-10h10v10" fill="#14374e"/>
+  <path d="M855 510Q942 399 1165 346L1280 342V510Z" fill="#2d664f"/>
+  <use href="#tree" transform="translate(1192 350) scale(1.4)"/><use href="#tree" transform="translate(1147 351) scale(.82)"/><use href="#tree" transform="translate(1245 351) scale(2)"/><use href="#tree" transform="translate(1282 365) scale(2.6)"/>
+  <path d="M0 361 183 410 237 411 321 461 400 478 450 510H0Z" fill="#113c4c"/>
+  <path d="M0 398 135 415 232 441 316 492 365 510H0ZM806 510 923 456 998 436 1056 392 1112 400 1186 353 1280 336V510Z" fill="#092c3d"/>
+  <g fill="#fc9655"><circle cx="1116" cy="448" r="6"/><circle cx="1133" cy="425" r="3"/><circle cx="1082" cy="452" r="4"/><circle cx="1186" cy="416" r="5"/><circle cx="1196" cy="402" r="4"/><circle cx="1234" cy="414" r="7"/><circle cx="1150" cy="444" r="7"/></g>
+  <path fill="#333" opacity=".08" filter="url(#grain)" d="M0 0H1280V510H0Z"/>
+  </svg>
+  <div class="title"><span>Coastal walks &nbsp; / &nbsp; No. 04</span><h1>Westlight<br>Headland</h1><a href="#route">Explore the trail &nbsp; →</a></div>
+</section>
+<section id="details" class="trail">
+  <div><span>Distance</span><b>8.2 km</b></div><div><span>Walking time</span><b>2 h 30 min</b></div><div><span>Elevation gain</span><b>210 m</b></div><div><span>Best light</span><b>Golden hour</b></div>
+</section>
+<section class="intro" id="route">
+<div><span class="tag">01 &nbsp; The route</span><h2>A path above<br>the waves</h2><p>From the old harbor, a narrow trail winds through wind-bent pines. At the first fork, a flash of red appears above the tree line. The lighthouse is still a mile away.</p><p>Below the cliffs the water turns from jade to deep blue. From here the whole headland comes into view.</p></div>
+<div><svg viewBox="0 0 510 405"><rect width="510" height="405" fill="#f8c899"/><circle cx="215" cy="153" r="87" fill="#ffefa5"/><path d="M0 146 143 173 284 224 510 131V405H0Z" fill="#91b1a1"/><path d="M0 215h510v190H0" fill="#389b9d"/><path d="M0 223 153 185 312 226 388 274 212 298 135 352 0 393Z" fill="#114d53"/><path d="M0 246 105 182 171 205 241 214 320 244 193 233 51 278Z" fill="#989a52"/><path d="M0 377 128 326 242 359 356 337 510 380V405H0Z" fill="#113341"/><use href="#tree" transform="translate(70 277) scale(1.4)"/><use href="#tree" transform="translate(113 271) scale(.9)"/><use href="#gull" transform="translate(333 109)"/><use href="#gull" transform="translate(374 90) scale(.5)"/></svg></div>
+</section>
+<section class="intro night" id="light"><div><svg viewBox="0 0 510 405"><rect width="510" height="405" fill="#174674"/><circle cx="265" cy="140" r="72" fill="#ffecbf"/><path d="M0 203H510V405H0Z" fill="#266787"/><path d="M213 209H316l-45 9 22 12-72 6 42-15ZM219 264h83l-39 20z" fill="#ffdd97"/><path d="M0 155 93 178 171 217 148 280 195 266 230 310 250 405H0ZM510 144 434 168 402 225 327 257 321 318 251 335 202 405H510Z" fill="#0c354d"/><path d="M0 311Q150 367 258 359T510 283V405H0Z" fill="#071e37"/><g fill="white"><circle cx="144" cy="111" r="2"/><circle cx="355" cy="84" r="2"/><circle cx="177" cy="63" r="2"/><circle cx="119" cy="153" r="1.5"/><circle cx="378" cy="134" r="2"/></g></svg></div>
+<div><span class="tag">02 &nbsp; After sunset</span><h2>Last light on<br>the water</h2><p>The sky lingers in shades of blue for a long time after sunset. The beam from the lantern crosses the bay, disappears behind the bluff, then sweeps back toward us.</p></div>
+</section>
+<section class="intro end" id="journal"><div><span class="tag">03 &nbsp; The journal</span><h2>From the<br>sketchbook</h2></div><div><p>“The sound of the waves stayed with us all the way home. Back at the harbor, among the fishing boats and coils of rope, we could still see the lamp turning.”</p><p>Westlight Headland is a fictional place. This page was made for trying screenshots and recordings.</p></div></section>
+<footer>Fieldnotes &nbsp; / &nbsp; Walk 04<a href="#top">Back to the top ↑</a></footer>
+</html>

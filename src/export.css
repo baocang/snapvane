@@ -1,0 +1,30 @@
+#video-export {
+  width: min(408px, 92vw);
+  border: 1px solid #e4eaf5;
+  border-radius: 20px;
+  padding: 22px 24px 24px;
+  box-shadow: 0 25px 90px #12204640;
+  background: var(--paper);
+  color: var(--ink);
+}
+#video-export::backdrop { background: #12204666; backdrop-filter: blur(3px); }
+.export-header, .export-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#export-title { font-size: 19px; letter-spacing: -.35px; margin: 0; }
+#export-close { margin: -4px -7px -4px 0; }
+#export-filename { margin: 5px 0 20px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+#export-options { display: grid; gap: 10px; }
+#export-options button { display: flex; align-items: center; gap: 13px; padding: 13px; border-radius: 13px; border: 1px solid var(--line); text-align: left; }
+#export-options button:hover, #export-options button:focus-visible { background: #f4f7ff; border-color: #9fb5fa; }
+#export-options button:focus-visible { outline: 2px solid #adc1ff; outline-offset: 1px; }
+#export-options button > svg { margin-left: auto; color: var(--muted); }
+#export-options button:hover > svg { color: var(--blue); }
+.export-format { width: 36px; height: 40px; border-radius: 10px; color: #526485; background: var(--bg); display: grid; place-items: center; flex-shrink: 0; }
+#library-mp4 .export-format { color: var(--blue); background: #e7eeff; }
+#export-options small { display: block; font-size: 12px; color: var(--muted); }
+#export-progress progress { display: block; width: 100%; height: 7px; appearance: none; overflow: hidden; border-radius: 9px; }
+#export-progress progress::-webkit-progress-bar { background: #e9eef8; }
+#export-progress progress::-webkit-progress-value { background: var(--blue); border-radius: 9px; }
+.export-line { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.export-line strong { font-variant-numeric: tabular-nums; color: var(--blue); }
+#cancel-mp4 { margin: 22px 0 0 auto; display: flex; }
+#export-warning { margin: 16px 0 0; color: #8a411c; font-size: 13px; }

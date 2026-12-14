@@ -1,0 +1,29 @@
+{
+  "name": "snapvane",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "description": "Local screenshots, annotations and screen recordings for Chrome",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "preview": "node scripts/preview.mjs",
+    "listing": "npm run build && node scripts/test.mjs --listing",
+    "package": "npm run build && node scripts/package.mjs",
+    "check-release": "node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "lucide": "1.91.0",
+    "mediabunny": "1.66.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright": "1.66.0",
+    "sharp": "0.35.6"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

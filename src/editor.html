@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapvane</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <header class="editor-head">
+    <a class="editor-brand" href="library.html"><img src="icons/48.png" width="30" height="30" alt=""> <span>Snapvane</span></a>
+    <span class="editor-divider"></span>
+    <h1 id="filename"></h1>
+    <div id="actions" hidden>
+      <button type="button" id="undo" class="icon-btn" disabled></button>
+      <button type="button" id="redo" class="icon-btn" disabled></button>
+      <span class="editor-divider"></span>
+      <button type="button" id="copy" class="btn"></button>
+      <button type="button" id="save" class="btn"></button>
+      <div class="download-group">
+        <button type="button" id="download" class="btn primary"></button>
+        <button type="button" id="formats" class="btn primary" popovertarget="format-menu"></button>
+        <div id="format-menu" popover>
+          <button type="button" data-mime="image/png">PNG</button>
+          <button type="button" data-mime="image/jpeg">JPEG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="editor" hidden>
+    <nav id="tools"></nav>
+    <div id="properties"></div>
+    <div id="workspace" tabindex="0">
+      <div id="stage">
+        <div id="sheet">
+          <canvas id="preview"></canvas>
+          <textarea id="text-entry" rows="1" spellcheck="false" wrap="off" hidden></textarea>
+        </div>
+      </div>
+    </div>
+    <div id="statusbar">
+      <span id="dimensions"></span>
+      <span id="hint"></span>
+      <div class="zoom-bar">
+        <button type="button" class="icon-btn" id="zoom-out"></button>
+        <button type="button" id="zoom-value"></button>
+        <button type="button" class="icon-btn" id="zoom-in"></button>
+        <span class="editor-divider"></span>
+        <button type="button" id="fit"></button>
+        <button type="button" id="width"></button>
+      </div>
+    </div>
+  </main>
+  <section id="message" role="status"></section>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
+    <div class="shortcut-head"><h2 id="shortcut-title"></h2><button class="icon-btn" id="close-help"></button></div>
+    <dl id="shortcuts"></dl>
+  </dialog>
+</body>
+</html>

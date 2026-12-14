@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapvane</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="export.css">
+  <link rel="stylesheet" href="recorder.css">
+  <script type="module" src="recorder.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="library.html" target="_blank" rel="noopener"><img src="icons/48.png" width="30" height="30" alt=""> <span>Snapvane</span></a>
+    <span id="heading"></span>
+    <nav>
+      <a id="library" class="btn" href="library.html" target="_blank" rel="noopener"></a>
+      <button id="new" class="btn" hidden></button>
+      <a id="download" class="btn" hidden></a>
+      <button id="download-mp4" class="btn primary" hidden></button>
+    </nav>
+  </header>
+  <main>
+    <div id="workspace">
+      <section id="studio" hidden>
+        <div id="stage" aria-hidden="true">
+          <svg id="illustration" viewBox="0 0 380 304" fill="none">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0.55" y2="1">
+                <stop stop-color="#204de2"/><stop offset="1" stop-color="#82baff"/>
+              </linearGradient>
+              <clipPath id="frame"><rect x="40" y="64" width="300" height="177" rx="8"/></clipPath>
+            </defs>
+            <rect x="53" y="42" width="298" height="222" rx="14" transform="rotate(8 202 153)" fill="#7496ff" opacity=".33"/>
+            <rect x="26" y="27" width="328" height="228" rx="16" fill="#fff"/>
+            <circle cx="47" cy="46" r="3.3" fill="#ff705f"/><circle cx="59" cy="46" r="3.3" fill="#ffbf55"/><circle cx="71" cy="46" r="3.3" fill="#34c891"/>
+            <rect x="98" y="40" width="187" height="12" rx="6" fill="#e8eefc"/>
+            <g clip-path="url(#frame)">
+              <rect x="40" y="64" width="300" height="177" fill="url(#sky)"/>
+              <circle cx="254" cy="126" r="32" fill="#fff2c9"/>
+              <path d="M30 180 Q108 108 171 151 T352 134 V244 H30Z" fill="#95d4ff"/>
+              <path d="M30 137 Q69 135 134 175 T270 172 Q332 140 373 147 V244 H30Z" fill="#5488f8"/>
+              <path d="M30 219 Q93 153 163 179 T353 165 V244 H30Z" fill="#224fda"/>
+              <path d="M30 186 Q75 177 135 207 T274 205 Q337 181 361 189 V244 H30Z" fill="#122c90"/>
+              <path d="M60 104 V84 H80 M300 84 H320 V104 M320 201 V221 H300 M80 221 H60 V201" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <rect x="117" y="220" width="146" height="51" rx="25.5" fill="#122a7d" opacity=".18"/>
+            <rect x="117" y="214" width="146" height="51" rx="25.5" fill="white"/>
+            <circle cx="145" cy="239.5" r="13" fill="#fff0f2" stroke="#ec4961" stroke-width="2"/>
+            <circle cx="145" cy="239.5" r="8" fill="#ef334d"/>
+            <path d="M170 235v9m6-14v19m6-12v5m6-16v27m6-22v17m6-13v9m6-15v21m6-24v27m6-18v9m6-12v15m6-18v21m6-15v9m6-7v5" stroke="#315bef" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <video id="live" autoplay muted playsinline hidden></video>
+          <div id="live-badge" hidden></div>
+          <div id="count" hidden></div>
+        </div>
+        <div id="controls">
+          <div id="setup">
+            <h1 id="title"></h1>
+            <p id="intro"></p>
+            <fieldset id="options">
+              <label><span class="option-label"></span><input type="checkbox" id="mic" role="switch"></label>
+              <label><span class="option-label"></span><input type="checkbox" id="audio" role="switch"></label>
+              <label><span class="option-label"></span><input type="checkbox" id="countdown" role="switch"></label>
+            </fieldset>
+            <button class="btn primary" id="start"></button>
+            <p id="privacy"></p>
+          </div>
+          <div id="recording" hidden>
+            <h1 id="state" role="status"></h1>
+            <div id="timer" role="timer">00:00</div>
+            <p id="devices"></p>
+            <p id="tips"></p>
+            <div class="row">
+              <button id="mute" class="icon-btn" hidden></button>
+              <button id="pause" class="btn"></button>
+              <button id="stop" class="btn"></button>
+            </div>
+            <button id="cancel" class="btn"></button>
+          </div>
+        </div>
+      </section>
+      <section id="review" hidden>
+        <video id="player" controls playsinline preload="metadata"></video>
+        <div class="info">
+          <div>
+            <h1 id="name"></h1>
+            <p id="metadata"></p>
+          </div>
+          <button class="btn" id="trim"></button>
+        </div>
+        <div id="cut" hidden>
+          <div class="row trim-labels">
+            <label><span id="start-label"></span> <input id="start-time" type="text" autocomplete="off" maxlength="16" spellcheck="false"></label>
+            <strong id="length"></strong>
+            <label><span id="end-label"></span> <input id="end-time" type="text" autocomplete="off" maxlength="16" spellcheck="false"></label>
+          </div>
+          <div id="rail">
+            <canvas id="filmstrip" aria-hidden="true" hidden></canvas>
+            <div id="selection"></div><span id="playhead"></span>
+            <input id="from" type="range" min="0" step="0.01">
+            <input id="to" type="range" min="0" step="0.01">
+          </div>
+          <div class="row trim-controls">
+            <button class="btn" id="play-selection"></button>
+            <button class="btn" id="cancel-trim"></button>
+            <button class="btn primary" id="save-trim"></button>
+          </div>
+        </div>
+      </section>
+      <p id="message" role="status" hidden></p>
+      <button id="confirm-download" class="btn" aria-describedby="message" hidden></button>
+    </div>
+  </main>
+</body>
+</html>

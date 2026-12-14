@@ -1,0 +1,13 @@
+node_modules/
+dist/
+artifacts/
+.DS_Store
+playwright-report/
+test-results/
+.env
+.env.*
+*.pem
+*.crx
+*.zip
+*.webm
+*.mp4

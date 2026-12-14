@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapvane · Review</title>
+<link rel="icon" href="dist/icons/48.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17233d;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}button,a{color:inherit;font:inherit;cursor:pointer}button{background:none;border:none}a{color:#234bda;text-underline-offset:3px}button:focus-visible,a:focus-visible{outline:3px solid #78a0ff;outline-offset:2px}
+header,footer,.tabs,.wordmark,.title{display:flex;align-items:center}header{gap:18px;border-bottom:1px solid #dce3f0;background:white;padding:16px 4.5%}.wordmark{gap:10px;font-size:21px;font-weight:720;letter-spacing:-.65px}.version{color:#61718b;padding-left:18px;border-left:1px solid #dde5ef}.spacer{flex:1}#language{font-weight:600;color:#264edb;background:#eef3ff;border-radius:22px;padding:7px 16px}main{max-width:1390px;width:91%;margin:26px auto 0}.title{gap:22px;justify-content:space-between;flex-wrap:wrap}h1{margin:0;font-size:25px;letter-spacing:-.6px;font-weight:690}.tabs{flex-wrap:wrap;gap:4px}.tabs button{color:#4c6080;padding:7px 13px;font-size:13px;font-weight:550;border-radius:22px}.tabs button:hover{background:#e6edfa}.tabs button[aria-pressed=true]{background:#315bef;color:white}
+.stage{display:grid;grid-template-columns:minmax(240px,28%) minmax(0,1fr);gap:3.5%;margin-top:20px;align-items:start}.sidebar img{display:block;width:100%;max-width:374px;margin:auto;border-radius:16px;box-shadow:0 2px 6px #1827470d,0 15px 36px #17327310}.sidebar p{color:#445874;margin:20px auto 0;max-width:374px}.sidebar b{color:#1a3054}
+.frame{display:flex;justify-content:center;align-items:flex-start;overflow:auto;border-radius:12px;background:white;box-shadow:0 1px 4px #17233d10,0 18px 40px #1732730f;aspect-ratio:1.6}.frame a{display:block;width:100%;line-height:0}.frame img,.frame video{width:100%;height:auto}.caption{color:#526582;text-align:center;margin:14px auto 0}footer{border-top:1px solid #dce3ef;margin:26px 0 0;padding:18px 0 24px;gap:20px;flex-wrap:wrap;font-size:13px;color:#526582}
+@media(max-width:930px){.stage{grid-template-columns:1fr;gap:25px}.main-view{grid-row:1}.sidebar{display:flex;align-items:center;gap:20px}.sidebar img{width:44%}.tabs{overflow:auto;max-width:100%;flex-wrap:nowrap}.tabs button{white-space:nowrap}.title{gap:12px}header{gap:9px}}
+@media(max-width:560px){.version{font-size:12px;padding-left:10px}.sidebar{display:block}.sidebar img{width:85%}.wordmark{font-size:18px}footer{gap:12px}.caption{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wordmark"><img src="dist/icons/48.png" width="32" height="32" alt="">Snapvane</div><span class="version"></span><span class="spacer"></span><button id="language"></button></header>
+<main>
+  <div class="title"><h1></h1><nav class="tabs"></nav></div>
+  <div class="stage">
+    <aside class="sidebar"><img id="palette" alt=""><p id="instructions"></p></aside>
+    <div class="main-view"><div class="frame"></div><div class="caption"></div></div>
+  </div>
+  <footer><span id="note"></span><span class="spacer"></span><a href="PRIVACY.md" id="policy"></a><a href="artifacts/snapvane-0.3.1.zip" download id="zip"></a></footer>
+</main>
+<script>
+const q=selector=>document.querySelector(selector)
+let zh=location.hash==='#zh'||navigator.language.startsWith('zh')
+let current=0
+const assets=['01-editor','02-selection','full','03-recorder','04-trim','recording','05-library']
+function render(){
+  const t=(en,cn)=>zh?cn:en
+  const lang=t('en','zh_CN')
+  document.documentElement.lang=t('en','zh-CN')
+  q('#language').textContent=t('中文','English')
+  q('.version').textContent=t('0.3.1 · Local review','0.3.1 · 本地预览')
+  q('h1').textContent=t('Try Snapvane','试用 Snapvane')
+  q('#policy').textContent=t('Privacy policy','隐私政策')
+  q('#zip').textContent=t('Extension ZIP','插件安装包')
+  q('#note').textContent=t('These previews use a fictional trail guide.','预览使用虚构的海岸步道页面。')
+  q('#instructions').innerHTML=t('To try the real extension locally, run <b>npm run preview</b> in the project folder. A separate Chrome for Testing window will open with the sample page and popup.','在项目文件夹中运行 <b>npm run preview</b> 即可试用插件。独立的 Chrome for Testing 窗口会打开演示网页和插件弹窗。')
+  const tabs=t(['Editor','Selection','Full page','Recorder','Trim','Play video','Library'],['图片编辑','选区截图','整页长图','录制设置','视频剪辑','播放实录','本地图库'])
+  const captions=t([
+    'This screenshot was annotated and saved as a separate copy.',
+    'A 679 × 424 selection. Release to open the editor, or press Esc to cancel.',
+    'Scroll inside this frame to inspect the complete 1,280 × 2,475 PNG.',
+    'Choose Record current tab to start directly. Window or screen opens the sharing picker.',
+    'Download the selected range as MP4, or save it as a separate clip in your library.',
+    'Snapvane recorded this Chrome tab with audio off and exported it as MP4.',
+    'Use the download icon on any recording to choose a video format.'
+  ],[
+    '截图已添加标注，并作为独立副本保存。',
+    '框选范围为 679 × 424 像素。松开鼠标即可进入编辑器，按 Esc 取消。',
+    '在预览框内滚动，查看完整的 1,280 × 2,475 像素长图。',
+    '点击“录制当前标签页”即可直接开始，选择“窗口或屏幕”时才会打开来源选择器。',
+    '直接下载选中的 MP4 片段，或将片段另存到本地图库。',
+    '这是 Snapvane 录制 Chrome 标签页后导出的 MP4 视频，未开启声音。',
+    '点击任意录屏的下载图标，即可选择视频格式。'
+  ])
+  q('.tabs').replaceChildren(...tabs.map((title,i)=>{
+    const b=document.createElement('button')
+    b.textContent=title
+    b.ariaPressed=String(i===current)
+    b.onclick=()=>{current=i;render();q('.tabs').children[i].focus({preventScroll:true})}
+    return b
+  }))
+  const stem='artifacts/qa/'+lang+'-'
+  q('#palette').src=stem+(current>=3&&current<=5?'record-popup':'popup')+'.png'
+  q('#palette').alt=t('Toolbar popup','插件弹窗')
+  const frame=q('.frame')
+  if(current===5) {
+    const video=document.createElement('video')
+    video.src=stem+'native.mp4'
+    video.controls=true
+    video.playsInline=true
+    frame.replaceChildren(video)
+  } else {
+    const a=document.createElement('a')
+    const img=document.createElement('img')
+    a.target='_blank'
+    a.rel='noopener'
+    img.alt=tabs[current]
+    img.src=a.href=current===2?stem+'full-page.png':'store/screenshots/'+lang+'/'+assets[current]+'.png'
+    a.append(img)
+    frame.replaceChildren(a)
+  }
+  frame.scrollTop=0
+  q('.caption').textContent=captions[current]
+  if(current===5) {
+    const mp4=document.createElement('a')
+    mp4.href=stem+'native.mp4'
+    mp4.target='_blank'
+    mp4.rel='noopener'
+    mp4.textContent=t('Open MP4 in a new tab','在新标签页中打开 MP4')
+    q('.caption').append(' ',mp4)
+  }
+}
+q('#language').onclick=()=>{zh=!zh;render()}
+render()
+</script>
+</body>
+</html>

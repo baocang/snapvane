@@ -1,0 +1,7 @@
+{
+  "name":{"message":"Snapvane – Screenshot & Screen Recorder"},
+  "description":{"message":"Take full-page screenshots, select an area, annotate images and record your screen with optional audio. Save locally in Chrome."},
+  "visible":{"message":"Capture the visible area"},
+  "area":{"message":"Select an area to capture"},
+  "full":{"message":"Capture the full page"}
+}

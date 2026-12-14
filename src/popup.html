@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapvane</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" width="32" height="32" alt="">
+    <strong>Snapvane</strong>
+    <button class="icon-btn" id="language"></button>
+    <button class="icon-btn" id="shortcuts"></button>
+  </header>
+  <main>
+    <nav>
+      <button id="screenshot" aria-pressed="true"></button>
+      <button id="record" aria-pressed="false"></button>
+    </nav>
+    <section id="shots">
+      <div id="modes"></div>
+      <label class="option" id="delay-label"><span></span>
+        <select id="delay"></select>
+      </label>
+    </section>
+    <section id="video" hidden>
+      <div id="setup">
+        <div id="source"><span></span><strong id="choose"></strong></div>
+        <label class="option"><span></span><input id="mic" type="checkbox" role="switch"></label>
+        <label class="option"><span></span><input id="audio" type="checkbox" role="switch"></label>
+        <label class="option"><span></span><input id="countdown" type="checkbox" role="switch"></label>
+        <button class="btn primary" id="record-tab"></button>
+        <button id="recorder"></button>
+      </div>
+      <div id="live" hidden>
+        <p id="live-label"></p>
+        <strong id="clock"></strong>
+        <div id="controls">
+          <button id="pause" class="btn"></button>
+          <button id="stop" class="btn"></button>
+        </div>
+        <button id="focus"></button>
+      </div>
+    </section>
+    <div role="alert" id="alert" hidden></div>
+  </main>
+  <footer>
+    <button id="library"></button>
+    <button id="import"></button>
+  </footer>
+</body>
+</html>

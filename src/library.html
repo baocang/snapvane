@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapvane</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="export.css">
+  <link rel="stylesheet" href="library.css">
+  <script type="module" src="library.js"></script>
+</head>
+<body>
+  <header><div class="shell">
+    <div class="brand"><img src="icons/48.png" width="30" height="30" alt="">Snapvane</div>
+    <button class="btn" id="record"></button>
+    <button class="btn primary" id="open"></button>
+  </div></header>
+  <main class="shell">
+    <aside id="error" role="alert" hidden><span></span><button class="icon-btn" id="dismiss"></button></aside>
+    <div class="heading">
+      <div><h1></h1><div id="stats"></div></div>
+      <label class="search"><span></span><input type="search" id="query" maxlength="120"></label>
+    </div>
+    <nav id="filters"></nav>
+    <section id="results"></section>
+    <section id="empty" hidden>
+      <svg viewBox="0 0 210 150" width="200" aria-hidden="true">
+        <rect x="36" y="24" width="144" height="100" rx="13" fill="#c8daff" transform="rotate(11 108 74)"/>
+        <g transform="rotate(-7 100 80)">
+          <rect x="26" y="26" width="145" height="104" rx="13" fill="#fff" stroke="#dbe2ef"/>
+          <clipPath id="print"><rect x="34" y="34" width="129" height="88" rx="7"/></clipPath>
+          <g clip-path="url(#print)"><rect x="30" y="30" width="136" height="100" fill="#cde6ff"/>
+            <circle cx="126" cy="59" r="13" fill="#ffb858"/>
+            <path d="M20 95 78 51 120 93 146 73 180 92V130H20" fill="#709ffb"/>
+            <path d="M21 113 87 77 144 112 180 80V130H21" fill="#345de8"/>
+            <path d="m26 99 62 19 79-27v39H26" fill="#203898"/>
+          </g>
+        </g>
+        <circle cx="158" cy="106" r="26" fill="#315bef" stroke="white" stroke-width="5"/>
+        <path d="M158 96v20m-10-10h20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h2></h2><p></p><button class="btn"></button>
+    </section>
+    <footer><span id="local"></span><button id="privacy"></button></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <form id="form">
+      <div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close" type="button" class="icon-btn"></button></div>
+      <p id="details"></p>
+      <input id="name" maxlength="120" required hidden>
+      <label id="drop" hidden>
+        <span></span>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div id="problem" role="alert" hidden></div>
+      <div id="actions"><button type="button" class="btn" id="cancel"></button><button class="btn primary" id="confirm"></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
